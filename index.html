@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Illini X-Change Content Calendar</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Space+Grotesk:wght@400;500;700&display=swap");
+
+      :root {
+        --ink: #172033;
+        --navy: #13294b;
+        --orange: #ff5f05;
+        --cream: #fff4eb;
+        --sand: #f4dfd2;
+        --mist: #edf3fb;
+        --linkedin: #0a66c2;
+        --instagram: #d1458f;
+        --x: #111111;
+        --card: rgba(255, 255, 255, 0.88);
+        --line: rgba(19, 41, 75, 0.12);
+        --shadow: 0 24px 60px rgba(19, 41, 75, 0.12);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Space Grotesk", sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at top left, rgba(255, 95, 5, 0.24), transparent 22%),
+          radial-gradient(circle at 85% 10%, rgba(19, 41, 75, 0.18), transparent 26%),
+          linear-gradient(180deg, #fff8f2 0%, #f5efe8 38%, #eef4ff 100%);
+      }
+
+      .shell {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 32px 20px 72px;
+      }
+
+      .hero {
+        background:
+          linear-gradient(135deg, rgba(19, 41, 75, 0.98), rgba(22, 58, 104, 0.97)),
+          linear-gradient(90deg, rgba(255, 95, 5, 0.18), transparent);
+        color: white;
+        border-radius: 32px;
+        padding: 36px;
+        box-shadow: var(--shadow);
+        position: relative;
+        overflow: hidden;
+        border: 1px solid rgba(255, 95, 5, 0.28);
+      }
+
+      .hero::after {
+        content: "";
+        position: absolute;
+        right: -60px;
+        top: -60px;
+        width: 220px;
+        height: 220px;
+        border-radius: 50%;
+        background: rgba(255, 95, 5, 0.28);
+        filter: blur(10px);
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        padding: 8px 14px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.12);
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      h1,
+      h2,
+      h3 {
+        font-family: "Fraunces", serif;
+        margin: 0;
+      }
+
+      .hero h1 {
+        margin-top: 18px;
+        font-size: clamp(2.4rem, 5vw, 4.5rem);
+        line-height: 0.95;
+        max-width: 8.5ch;
+      }
+
+      .hero p {
+        max-width: 720px;
+        font-size: 1.05rem;
+        line-height: 1.7;
+        color: rgba(255, 255, 255, 0.86);
+      }
+
+      .hero-grid {
+        margin-top: 26px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 14px;
+      }
+
+      .hero-chip {
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 95, 5, 0.1));
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 20px;
+        padding: 16px;
+      }
+
+      .hero-chip strong {
+        display: block;
+        font-size: 0.88rem;
+        margin-bottom: 6px;
+      }
+
+      .section {
+        margin-top: 30px;
+      }
+
+      .section-header {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 16px;
+        align-items: end;
+        margin-bottom: 18px;
+      }
+
+      .section-header p {
+        margin: 0;
+        max-width: 700px;
+        line-height: 1.7;
+        color: rgba(23, 32, 51, 0.72);
+      }
+
+      .calendar {
+        display: grid;
+        gap: 18px;
+      }
+
+      .day-card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 28px;
+        box-shadow: var(--shadow);
+        overflow: hidden;
+        position: relative;
+      }
+
+      .day-card::before {
+        content: "";
+        position: absolute;
+        inset: 0 0 auto 0;
+        height: 5px;
+        background: linear-gradient(90deg, var(--navy), var(--orange));
+      }
+
+      .day-top {
+        padding: 22px 24px 10px;
+        background:
+          linear-gradient(180deg, rgba(19, 41, 75, 0.08), transparent),
+          linear-gradient(90deg, rgba(255, 95, 5, 0.08), transparent 52%);
+      }
+
+      .day-label {
+        display: inline-flex;
+        margin-bottom: 12px;
+        padding: 7px 12px;
+        border-radius: 999px;
+        background: rgba(255, 95, 5, 0.12);
+        color: var(--orange);
+        border: 1px solid rgba(255, 95, 5, 0.18);
+        text-transform: uppercase;
+        font-weight: 700;
+        font-size: 11px;
+        letter-spacing: 0.18em;
+      }
+
+      .day-theme {
+        margin-top: 8px;
+        font-size: 1rem;
+        color: rgba(23, 32, 51, 0.74);
+      }
+
+      .platform-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 14px;
+        padding: 0 24px 24px;
+      }
+
+      .platform {
+        border-radius: 22px;
+        padding: 18px;
+        min-height: 220px;
+      }
+
+      .platform h3 {
+        font-size: 1.15rem;
+        margin-bottom: 12px;
+      }
+
+      .platform p {
+        margin: 0;
+        line-height: 1.65;
+        white-space: pre-line;
+      }
+
+      .visual {
+        margin-top: 14px;
+        padding-top: 12px;
+        border-top: 1px dashed rgba(23, 32, 51, 0.12);
+        font-size: 0.92rem;
+        color: rgba(23, 32, 51, 0.66);
+      }
+
+      .linkedin {
+        background: linear-gradient(180deg, rgba(19, 41, 75, 0.1), rgba(19, 41, 75, 0.04));
+        border: 1px solid rgba(19, 41, 75, 0.12);
+      }
+
+      .instagram {
+        background: linear-gradient(180deg, rgba(255, 95, 5, 0.12), rgba(255, 95, 5, 0.05));
+        border: 1px solid rgba(255, 95, 5, 0.14);
+      }
+
+      .x {
+        background: linear-gradient(180deg, rgba(19, 41, 75, 0.06), rgba(255, 255, 255, 0.6));
+        border: 1px solid rgba(19, 41, 75, 0.1);
+      }
+
+      .meta-grid {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 18px;
+      }
+
+      .panel {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 28px;
+        padding: 24px;
+        box-shadow: var(--shadow);
+        position: relative;
+      }
+
+      .panel::before {
+        content: "";
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: 6px;
+        border-radius: 28px 0 0 28px;
+        background: linear-gradient(180deg, var(--navy), var(--orange));
+      }
+
+      .panel ul {
+        margin: 14px 0 0;
+        padding-left: 18px;
+        line-height: 1.8;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 14px;
+        font-size: 0.95rem;
+      }
+
+      th,
+      td {
+        text-align: left;
+        padding: 12px 10px;
+        border-bottom: 1px solid rgba(19, 41, 75, 0.1);
+      }
+
+      th {
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: rgba(23, 32, 51, 0.56);
+      }
+
+      .footer {
+        margin-top: 26px;
+        text-align: center;
+        color: rgba(23, 32, 51, 0.58);
+        font-size: 0.94rem;
+      }
+
+      @media (max-width: 900px) {
+        .meta-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .hero {
+          padding: 28px 22px;
+        }
+
+        .day-top,
+        .platform-grid,
+        .panel {
+          padding-left: 18px;
+          padding-right: 18px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <section class="hero">
+        <span class="eyebrow">Illini X-Change Content Calendar</span>
+        <h1>7 days of launch-ready content</h1>
+        <p>
+          A casual, proactive social pipeline built for UIUC students. This
+          week of content is designed to attract incoming freshmen, graduating
+          sellers, and campus buyers who want a better way to trade locally.
+        </p>
+        <div class="hero-grid">
+          <div class="hero-chip">
+            <strong>Brand voice</strong>
+            Casual, proactive, campus-aware
+          </div>
+          <div class="hero-chip">
+            <strong>Main goal</strong>
+            Build summer traction before the incoming semester
+          </div>
+          <div class="hero-chip">
+            <strong>Core CTA</strong>
+            Visit the app and start buying, selling, or trading
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-header">
+          <div>
+            <h2>Content calendar</h2>
+            <p>
+              Each day has platform-specific copy for LinkedIn, Instagram, and
+              X. The goal is to keep the message consistent while respecting how
+              each platform actually sounds.
+            </p>
+          </div>
+        </div>
+
+        <div class="calendar">
+          <article class="day-card">
+            <div class="day-top">
+              <span class="day-label">Day 1 - Monday</span>
+              <h2>Move-Out Problem</h2>
+              <p class="day-theme">Name the pain before pitching the solution.</p>
+            </div>
+            <div class="platform-grid">
+              <div class="platform linkedin">
+                <h3>LinkedIn</h3>
+                <p>Every semester, UIUC students end up with the same problem: too much stuff, not enough time, and no great place to resell locally. Illini X-Change was built to make campus buying, selling, and trading easier than digging through random group chats or broad marketplaces. If you are moving out this summer, this is exactly the kind of tool that saves time.</p>
+              </div>
+              <div class="platform instagram">
+                <h3>Instagram</h3>
+                <p>Move-out season always turns into: "Wait... what am I doing with all this stuff?"
+
+Illini X-Change is built for UIUC students who want a simpler way to sell, trade, and find what they need on campus.
+
+#UIUC #CampusMarketplace #StudentLife</p>
+                <div class="visual"><strong>Visual:</strong> A dorm room half-packed with boxes, mini fridge, chair, and school supplies tagged "sell," "trade," and "gone by finals."</div>
+              </div>
+              <div class="platform x">
+                <h3>X</h3>
+                <p>UIUC move-out season = too much stuff, too little time, and way too many random group chat posts.
+
+Illini X-Change is trying to fix that. #UIUC</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="day-card">
+            <div class="day-top">
+              <span class="day-label">Day 2 - Tuesday</span>
+              <h2>Why campus-specific wins</h2>
+              <p class="day-theme">Differentiate against broad marketplaces.</p>
+            </div>
+            <div class="platform-grid">
+              <div class="platform linkedin">
+                <h3>LinkedIn</h3>
+                <p>General marketplaces are great for scale. They are not great for campus convenience. Illini X-Change is designed around a much simpler use case: UIUC students trading directly with other UIUC students. Local relevance is the feature.</p>
+              </div>
+              <div class="platform instagram">
+                <h3>Instagram</h3>
+                <p>Why use a massive marketplace when you are really just trying to buy from another student 10 minutes away?
+
+Illini X-Change keeps it campus-specific and easier to navigate.
+
+#UIUCStudents #CollegeMarketplace #Illini</p>
+                <div class="visual"><strong>Visual:</strong> Split-screen graphic: left side "random marketplace chaos," right side "UIUC-only marketplace."</div>
+              </div>
+              <div class="platform x">
+                <h3>X</h3>
+                <p>eBay is huge. Amazon is fast. But neither is built around "I need this from another UIUC student this week."
+
+That is the gap.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="day-card">
+            <div class="day-top">
+              <span class="day-label">Day 3 - Wednesday</span>
+              <h2>Incoming freshman angle</h2>
+              <p class="day-theme">Show why this matters before move-in starts.</p>
+            </div>
+            <div class="platform-grid">
+              <div class="platform linkedin">
+                <h3>LinkedIn</h3>
+                <p>Incoming freshmen are about to furnish dorm rooms, buy supplies, and figure out what they actually need for campus life. There is a real opportunity to make that process cheaper and more local by helping students buy directly from other Illini.</p>
+              </div>
+              <div class="platform instagram">
+                <h3>Instagram</h3>
+                <p>Incoming freshmen do NOT need to buy everything brand new.
+
+Dorm gear, storage, decor, small appliances, study stuff - another UIUC student probably already has it.
+
+That is the world Illini X-Change is building for.
+
+#DormMoveIn #UIUC2026 #CollegeSavings</p>
+                <div class="visual"><strong>Visual:</strong> Dorm essentials collage with lamp, storage bin, fan, mirror, and desk chair labeled "freshman starter pack."</div>
+              </div>
+              <div class="platform x">
+                <h3>X</h3>
+                <p>Best dorm hack: get what you need from students who are leaving instead of buying everything full-price.
+
+That is the idea behind Illini X-Change.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="day-card">
+            <div class="day-top">
+              <span class="day-label">Day 4 - Thursday</span>
+              <h2>Student feedback</h2>
+              <p class="day-theme">Use real feedback to build credibility.</p>
+            </div>
+            <div class="platform-grid">
+              <div class="platform linkedin">
+                <h3>LinkedIn</h3>
+                <p>One of the clearest things we heard from early users: they liked being able to manually input listing information instead of relying on AI. That feedback matters. When you are buying and selling real items, control and clarity build trust.</p>
+              </div>
+              <div class="platform instagram">
+                <h3>Instagram</h3>
+                <p>Real feedback from early users: manual listing input felt better than AI guessing for them.
+
+People want control when they are posting real items, and honestly, that makes sense.
+
+#ProductFeedback #BuildInPublic #UIUC</p>
+                <div class="visual"><strong>Visual:</strong> Clean quote card featuring the line about users liking manual input.</div>
+              </div>
+              <div class="platform x">
+                <h3>X</h3>
+                <p>Early user insight: people liked manually entering listing info more than having AI do it for them.
+
+Control matters in marketplaces.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="day-card">
+            <div class="day-top">
+              <span class="day-label">Day 5 - Friday</span>
+              <h2>What we are improving</h2>
+              <p class="day-theme">Show that the team listens and improves fast.</p>
+            </div>
+            <div class="platform-grid">
+              <div class="platform linkedin">
+                <h3>LinkedIn</h3>
+                <p>Another thing user testing surfaced: buyers want to click into a listing and see more detail before jumping straight into chat. That kind of friction matters, because trust is everything in a marketplace. Building from feedback is part of the process.</p>
+              </div>
+              <div class="platform instagram">
+                <h3>Instagram</h3>
+                <p>One thing we are paying attention to: users want more detail when they click on a product, not an immediate jump into chat.
+
+That kind of feedback is exactly how better products get built.
+
+#UserTesting #ProductDesign #StartupBuild</p>
+                <div class="visual"><strong>Visual:</strong> Mockup-style graphic showing a future listing-detail view.</div>
+              </div>
+              <div class="platform x">
+                <h3>X</h3>
+                <p>Marketplace lesson: if users click a product, they expect product details first.
+
+Good feedback = fewer guesses about what to fix next.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="day-card">
+            <div class="day-top">
+              <span class="day-label">Day 6 - Saturday</span>
+              <h2>Behind the build</h2>
+              <p class="day-theme">Humanize the product and the student team behind it.</p>
+            </div>
+            <div class="platform-grid">
+              <div class="platform linkedin">
+                <h3>LinkedIn</h3>
+                <p>Illini X-Change started from a simple observation: UIUC students already buy, sell, and trade with each other, but the current workflow is fragmented. Broad marketplaces are not campus-native, and group chats are not structured enough. We wanted to build something that actually fits student behavior.</p>
+              </div>
+              <div class="platform instagram">
+                <h3>Instagram</h3>
+                <p>Built by students, for students.
+
+Illini X-Change is basically our answer to "why is campus reselling still this messy?"
+
+We are trying to make the whole thing feel more local, more useful, and less chaotic.
+
+#StudentFounder #BuildInPublic #UIUCStartups</p>
+                <div class="visual"><strong>Visual:</strong> Team or laptop-on-desk photo with UIUC colors and build notes.</div>
+              </div>
+              <div class="platform x">
+                <h3>X</h3>
+                <p>Illini X-Change exists because campus reselling should be easier than random chat threads and scattered listings.
+
+That is the whole pitch.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="day-card">
+            <div class="day-top">
+              <span class="day-label">Day 7 - Sunday</span>
+              <h2>Join early</h2>
+              <p class="day-theme">End the week with a clear call to action.</p>
+            </div>
+            <div class="platform-grid">
+              <div class="platform linkedin">
+                <h3>LinkedIn</h3>
+                <p>We are building Illini X-Change for UIUC students who want a more practical way to buy, sell, and trade locally. If you are moving out, moving in, or just trying to find useful things without the usual marketplace chaos, keep an eye on this. Early traction starts with the first real student users.</p>
+              </div>
+              <div class="platform instagram">
+                <h3>Instagram</h3>
+                <p>UIUC students: if you want a better way to buy, sell, and trade on campus, Illini X-Change is live and growing.
+
+Whether you are moving out this summer or getting ready for next semester, this is for you.
+
+#UIUC #CollegeMarketplace #IlliniXChange</p>
+                <div class="visual"><strong>Visual:</strong> Bold CTA graphic with "Buy. Sell. Trade. UIUC only." and the live product URL.</div>
+              </div>
+              <div class="platform x">
+                <h3>X</h3>
+                <p>UIUC students: buying, selling, and trading should not feel this scattered.
+
+Illini X-Change is built for that exact problem: https://illini-x-change.lovable.app/app</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section meta-grid">
+        <div class="panel">
+          <h2>Hashtag strategy</h2>
+          <ul>
+            <li><strong>Primary:</strong> #UIUC #IlliniXChange #CampusMarketplace</li>
+            <li><strong>Rotating:</strong> #StudentLife #CollegeMarketplace #DormMoveIn #MoveOutSeason #BuildInPublic #StudentFounder #UIUCStudents #CollegeSavings</li>
+            <li><strong>LinkedIn:</strong> #Startup #ProductDesign</li>
+            <li><strong>Instagram:</strong> #DormTok #CampusLife</li>
+            <li><strong>X:</strong> #UIUC</li>
+          </ul>
+        </div>
+
+        <div class="panel">
+          <h2>Posting schedule</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Platform</th>
+                <th>Best time</th>
+                <th>Frequency</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>LinkedIn</td>
+                <td>11:30 AM</td>
+                <td>Weekdays</td>
+              </tr>
+              <tr>
+                <td>Instagram</td>
+                <td>6:00 PM</td>
+                <td>Daily</td>
+              </tr>
+              <tr>
+                <td>X</td>
+                <td>1:00 PM</td>
+                <td>Daily</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <p class="footer">
+        Illini X-Change content command center - built for pre-launch traction.
+      </p>
+    </div>
+  </body>
+</html>
